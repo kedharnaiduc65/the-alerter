@@ -1,0 +1,6 @@
+{
+  "name": "THE ALERTER - Safer Communities • Stronger India",
+  "description": "Mobile disaster alert & climate risk management system for India with offline emergency protocols, multi-lingual triage, and community reporting.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Restrict FileProvider sharing strictly to dedicated subdirectories rather than root '.' -->
+    <cache-path
+        name="shared_media"
+        path="shared_media/" />
+    <cache-path
+        name="apk_share"
+        path="apk_share/" />
+    <files-path
+        name="exported_reports"
+        path="exported_reports/" />
+</paths>

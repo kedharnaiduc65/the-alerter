@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Clapper (Bell interior striker) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M 54,67 A 5.5,5.5 0 1,0 54,78 A 5.5,5.5 0 1,0 54,67 Z" />
+
+    <!-- Top Loop & Bell Main Body -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 54,23.5 A 6,6 0 1,0 54,35.5 A 6,6 0 1,0 54,23.5 Z M 54,26.5 A 3,3 0 1,1 54,32.5 A 3,3 0 1,1 54,26.5 Z M 48,34.5 L 60,34.5 C 60,34.5 60.8,45 64.5,53.5 C 68,61.5 74.5,64.5 76.5,67 L 31.5,67 C 33.5,64.5 40,61.5 43.5,53.5 C 47.2,45 48,34.5 48,34.5 Z" />
+
+    <!-- Bell Bottom Rim (Thick lip) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M 31,66.5 L 77,66.5 C 78.5,66.5 79.5,67.5 79.5,69 C 79.5,70.5 78.5,71.5 77,71.5 L 31,71.5 C 29.5,71.5 28.5,70.5 28.5,69 C 28.5,67.5 29.5,66.5 31,66.5 Z" />
+
+    <!-- Acoustic Sound Waves (Left) -->
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M 31.5,37 A 26,26 0 0,0 31.5,63" />
+
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M 25.7,33 A 33,33 0 0,0 25.7,67" />
+
+    <!-- Acoustic Sound Waves (Right) -->
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M 76.5,37 A 26,26 0 0,1 76.5,63" />
+
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M 82.3,33 A 33,33 0 0,1 82.3,67" />
+</vector>

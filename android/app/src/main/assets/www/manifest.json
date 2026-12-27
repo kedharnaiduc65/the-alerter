@@ -1,0 +1,24 @@
+{
+  "short_name": "THE ALERTER",
+  "name": "THE ALERTER — Safer Communities • Stronger India",
+  "description": "Mobile disaster alert & climate risk management system with offline-first Bluetooth mesh communication.",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#F0F7FB",
+  "theme_color": "#183D4F",
+  "display": "standalone",
+  "orientation": "portrait"
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Exclude cryptographic keys, identities, encrypted vault, WebView storage, and local databases from backups -->
+    <exclude domain="sharedpref" path="bitchat_prefs.xml"/>
+    <exclude domain="sharedpref" path="bitchat_crypto.xml"/>
+    <exclude domain="sharedpref" path="bitchat_crypto_secure.xml"/>
+    <exclude domain="sharedpref" path="bitchat_identity.xml"/>
+    <exclude domain="sharedpref" path="alerter_secure_vault.xml"/>
+    <exclude domain="database" path="alerter_disaster_knowledge.db"/>
+    <exclude domain="database" path="alerter_disaster_knowledge.db-wal"/>
+    <exclude domain="database" path="alerter_disaster_knowledge.db-shm"/>
+    <exclude domain="root" path="app_webview"/>
+</full-backup-content>
