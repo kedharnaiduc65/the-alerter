@@ -235,5 +235,107 @@ export const OFFLINE_EMERGENCY_GUIDES: OfflineEmergencyGuide[] = [
       'Flame-resistant heavy cotton work gloves and protective eye goggles.',
       'Long-range LED torch to navigate dense smoke blankets.'
     ]
+  },
+  {
+    id: 'guide-lightning',
+    hazard: 'lightning',
+    title: 'Lightning & Severe Thunderstorms',
+    subtitle: 'Cloud-to-ground strikes, squall lines & pre-monsoon electrical storms',
+    severityProfile: 'Leading weather-related fatality hazard in India; sudden high-voltage strikes up to 15 km from the storm core.',
+    ndmaGuidelinesRef: 'NDMA Action Plan on Prevention and Management of Lightning & IMD Damini Lightning Advisory',
+    before: [
+      'Monitor IMD thunderstorm warnings and the Damini Lightning Alert app for strike proximity within 20-40 km.',
+      'Install proper lightning arresters and earthing systems on pucca rooftops, community shelters, and tall rural buildings.',
+      'Secure loose outdoor items, tin sheets, and agricultural tarpaulins before squall winds arrive.',
+      'Unplug sensitive household electronics, routers, and television sets before the storm is overhead to prevent surge damage.',
+      'Follow the 30/30 rule: if thunder follows lightning in under 30 seconds, move indoors immediately and stay inside for 30 minutes after the last thunderclap.'
+    ],
+    during: [
+      'Take shelter inside a sturdy pucca building or a fully enclosed metal-roofed vehicle (roll windows up and do not touch metal frame parts).',
+      'Stay strictly away from open agricultural fields, isolated tall trees, hilltops, metal fences, water bodies, and electric poles.',
+      'If caught in the open with no safe shelter nearby, crouch low on the balls of your feet with hands over your ears and head tucked down—minimize ground contact and NEVER lie flat on the ground.',
+      'Indoors, avoid wired landline phones, plumbing faucets, showers, and metal-framed windows during active overhead strikes.',
+      'Avoid carrying tall metal-shafted umbrellas, iron agricultural tools, or fishing rods outdoors during thunderstorms.'
+    ],
+    after: [
+      'Wait at least 30 minutes after hearing the last rumble of thunder before resuming outdoor activity or fieldwork.',
+      'Check for lightning-strike victims; it is completely safe to touch a person struck by lightning—they carry no residual electrical charge.',
+      'If a victim is unresponsive and not breathing, call 108 / 112 immediately and begin Hands-Only CPR without delay.',
+      'Check for secondary fire ignition on haystacks, thatched roofs, transformers, and electrical panels.',
+      'Report snapped power lines or damaged transformers to the local electricity control room and District Emergency Operations Center (1077).'
+    ],
+    essentialKitTips: [
+      'Surge-protected power strips for critical medical devices and charging hubs.',
+      'Rubber-soled closed footwear and insulated flashlight for post-storm inspections.',
+      'Compact battery-operated FM radio to receive IMD squall updates during power cuts.'
+    ]
+  },
+  {
+    id: 'guide-tsunami',
+    hazard: 'tsunami',
+    title: 'Tsunamis & Coastal Wave Warnings',
+    subtitle: 'Undersea seismic waves, harbor drawdowns & rapid coastal inundation',
+    severityProfile: 'Series of destructive high-energy ocean waves capable of traveling far inland across low-lying coastal belts and estuaries.',
+    ndmaGuidelinesRef: 'NDMA National Guidelines on Management of Tsunamis & INCOIS Early Warning Protocol',
+    before: [
+      'Know whether your home, school, or workplace lies within a mapped coastal tsunami inundation zone and locate inland high ground (at least 10-15 meters elevation or 2-3 km inland).',
+      'Identify official marked tsunami evacuation routes and multi-storey reinforced concrete (RCC) buildings designated for vertical evacuation.',
+      'Subscribe to official INCOIS (Indian National Centre for Ocean Information Services) and State Disaster Management Authority SMS/siren alerts.',
+      'Prepare a lightweight 72-hour grab bag ready for immediate foot evacuation without waiting to pack heavy luggage.',
+      'Discuss family meeting points located on elevated ground inland in case cellular networks fail during coastal evacuation.'
+    ],
+    during: [
+      'Recognize natural warning signs IMMEDIATELY without waiting for sirens: strong or prolonged coastal earthquake shaking, sudden unusual receding of the sea exposing the seabed, or a loud roaring sound from the ocean.',
+      'Evacuate on foot immediately to high ground or far inland. DO NOT drive into congested coastal roads and DO NOT wait to collect belongings.',
+      'If trapped near the shore with no time to reach inland hills, move vertically to the 3rd floor or higher of a strong reinforced concrete building.',
+      'NEVER go to the beach, harbor, or pier to watch tsunami waves—if you can see the wave, you are too close to outrun it.',
+      'If aboard a boat or fishing vessel in deep water, remain offshore in deep water away from shallow harbors until authorities issue an All Clear.'
+    ],
+    after: [
+      'Stay on high ground until official authorities (INCOIS / SDMA / Collectorate) declare the warning lifted. The first wave is rarely the largest; dangerous waves can arrive for several hours.',
+      'Avoid returning to flooded coastal structures until inspected for structural undermining and foundation scour.',
+      'Watch out for severed utility poles, floating debris, fuel spills, and contaminated standing brackish water.',
+      'Use SMS or offline peer-to-peer mesh messaging to confirm safety to family members so emergency voice channels stay open.',
+      'Treat all local tap and open well water as contaminated until declared safe by municipal health officials.'
+    ],
+    essentialKitTips: [
+      'Waterproof waist pouch with ID proofs, emergency cash, and prescription medicines.',
+      'Sturdy closed walking shoes suitable for rapid evacuation over rubble or sand.',
+      'High-decibel rescue whistle and bright reflective cloth for night signaling.'
+    ]
+  },
+  {
+    id: 'guide-industrial',
+    hazard: 'industrial',
+    title: 'Industrial & Chemical Gas Leaks',
+    subtitle: 'Accidental toxic vapor releases, factory fires & hazmat corridor incidents',
+    severityProfile: 'Acute inhalation toxicity, skin/eye chemical burns, explosive vapor clouds and localized air contamination.',
+    ndmaGuidelinesRef: 'NDMA National Guidelines on Management of Chemical (Industrial) Disasters',
+    before: [
+      'Know the locations of industrial plants, fuel depots, cold-storage ammonia units, and chemical transport highways near your neighborhood.',
+      'Save District Emergency Operations Center (1077), Fire (101), Ambulance (108), and local factory emergency siren meanings in your offline contacts.',
+      'Keep duct tape, plastic sheeting, and clean cotton towels at home to quickly seal a room for emergency shelter-in-place if evacuation is unsafe.',
+      'Maintain a go-bag containing clean drinking water, spare cotton clothes, eye-wash saline, and N95 masks near the main exit.',
+      'Ensure family members understand that toxic heavier-than-air gases (such as chlorine) settle in basements and low-lying drains.'
+    ],
+    during: [
+      'Move UPWIND and CROSSWIND (perpendicular to the wind direction) away from the visible plume or chemical odor—never walk downwind.',
+      'Cover your nose and mouth immediately with a wet cotton towel, handkerchief, or dampened cloth to reduce vapor inhalation.',
+      'If authorities advise Shelter-in-Place: go indoors immediately, move to an upper-floor interior room, close all doors and windows, and TURN OFF air conditioners, exhaust fans, and coolers.',
+      'Seal gaps around doors, windows, and vents using damp towels, masking tape, or plastic sheeting.',
+      'DO NOT ignite flames, matchsticks, gas stoves, or electric switches if you suspect flammable gas (LPG, ammonia, methane) leakage.'
+    ],
+    after: [
+      'Remain inside sealed shelters or outside the exclusion cordon until official Pollution Control Board / Fire / DDMA clearance is announced.',
+      'If exposed to chemical spray or fumes: remove outer clothing carefully, seal it inside a plastic bag, and wash skin and eyes continuously with clean running water for 15 minutes.',
+      'Seek immediate medical evaluation at the nearest hospital or relief camp if experiencing coughing, chest tightness, burning eyes, dizziness, or nausea.',
+      'Do not consume uncovered food, unsealed drinking water, or garden produce exposed to the vapor plume.',
+      'Ventilate your house thoroughly only after authorities confirm outdoor air quality is safe.'
+    ],
+    essentialKitTips: [
+      'Sealing roll of wide duct/masking tape and lightweight plastic sheet for room isolation.',
+      'Sterile saline eye-wash bottle and sealed drinking water bottles.',
+      'Spare cotton towels and protective goggles (avoid relying on surgical masks alone against chemical gases).'
+    ]
   }
 ];
