@@ -7,8 +7,8 @@ This document describes the **Emergency Info** module in **THE ALERTER**, coveri
 ## 1. Module Purpose
 
 The Emergency Info module gives citizens instant, **100% offline** access to:
-1. Verified Indian emergency helplines (`112` unified hotline + 10 specialized agencies) and an acoustic distress siren control.
-2. Standard Operating Procedure (SOP) disaster safety guides structured into **Before**, **During**, and **After** phases with hazard-specific kit recommendations.
+1. Verified Indian emergency helplines (`112` unified hotline + 13 specialized agencies, including `1906` LPG Gas Leak, `1926` Forest Fire, and `104` Health Advisory) and an acoustic distress siren control.
+2. Standard Operating Procedure (SOP) disaster safety guides structured into **Before**, **During**, and **After** phases with hazard-specific kit recommendations, plus a collapsible **Common Myths vs. Verified Facts** awareness card.
 3. An interactive **72-Hour Survival Kit Checklist** with category filtering and local progress persistence.
 4. A cached **Relief Shelters Registry** displaying capacity, occupancy, facilities, and direct desk dialing.
 
@@ -19,8 +19,9 @@ The Emergency Info module gives citizens instant, **100% offline** access to:
 | File | Responsibility |
 | --- | --- |
 | `src/screens/EmergencyInfoScreen.tsx` | Main 4-tab UI (`contacts`, `guides`, `kit`, `shelters`), search/filtering, empty states, siren toggle, and accessible accordion controls. |
-| `src/data/emergencyGuides.ts` | Bundled `OFFLINE_EMERGENCY_GUIDES` dataset (10 Indian disaster SOP guides mapped to `HazardCategory`). |
-| `src/data/disasterData.ts` | Bundled `EMERGENCY_CONTACTS`, `SURVIVAL_KIT_ITEMS`, and `RELIEF_CAMPS` datasets. |
+| `src/data/emergencyGuides.ts` | Bundled `OFFLINE_EMERGENCY_GUIDES` dataset (12 Indian disaster SOP guides mapped to `HazardCategory`). |
+| `src/data/disasterData.ts` | Bundled `EMERGENCY_CONTACTS` (14 verified helplines), `SURVIVAL_KIT_ITEMS`, and `RELIEF_CAMPS` datasets. |
+| `scripts/test_emergency_info.ts` | Automated data-integrity, hazard-coverage, and helpline cross-reference test suite. |
 | `src/types/disaster.ts` | TypeScript contracts (`OfflineEmergencyGuide`, `HazardCategory`, `EmergencyContact`, `SurvivalKitItem`, `ReliefCamp`). |
 | `src/services/storage.ts` | Persistence helpers (`getKitItems`, `toggleKitItem`, `setKitItems`) using `localStorage` key `alerter_kit_items` with IndexedDB backup. |
 | `src/services/audioAlert.ts` | Client-side Web Audio API distress siren (`startSiren`, `stopSiren`, `isPlayingSiren`). |
@@ -36,9 +37,10 @@ The Emergency Info module gives citizens instant, **100% offline** access to:
 
 ### B. SOP Guides (`guides`)
 - Displays all bundled guides dynamically (`OFFLINE_EMERGENCY_GUIDES.length`) with a local-storage offline notice.
-- Supports **hazard filter chips** covering all 10 guide categories (`All Hazards`, `Floods`, `Cyclones`, `Earthquakes`, `Cloudbursts`, `Landslides`, `Heatwaves`, `Wildfires`, `Lightning`, `Tsunamis`, `Industrial`).
+- Supports **hazard filter chips** covering all 12 guide categories (`All Hazards`, `Floods`, `Flash Floods`, `Cyclones`, `Earthquakes`, `Cloudbursts`, `Landslides`, `Heatwaves`, `Droughts`, `Wildfires`, `Lightning`, `Tsunamis`, `Industrial`).
 - Full-text search checks `title`, `subtitle`, `hazard`, `ndmaGuidelinesRef`, `before`, `during`, `after`, and `essentialKitTips`.
 - Shows a live result count (`Showing X of Y offline guides`), a **Reset filters** action, and an empty state when no guide matches.
+- Includes a collapsible **Common Myths vs. Verified Facts** awareness card covering 5 lifesaving misconceptions (cyclone eye, earthquake response, snakebite first aid, lightning victims, and moving floodwater).
 - Accordion headers use semantic `<button>` elements with `aria-expanded` and `aria-controls` for keyboard and screen-reader accessibility.
 
 ### C. 72h Kit (`kit`)
@@ -65,6 +67,8 @@ The Emergency Info module gives citizens instant, **100% offline** access to:
 | `guide-lightning` | `lightning` | Lightning & Severe Thunderstorms | NDMA Lightning Action Plan & IMD Damini Advisory |
 | `guide-tsunami` | `tsunami` | Tsunamis & Coastal Wave Warnings | NDMA Tsunami Guidelines & INCOIS Early Warning Protocol |
 | `guide-industrial` | `industrial` | Industrial & Chemical Gas Leaks | NDMA Chemical (Industrial) Disasters Guidelines |
+| `guide-flash-flood` | `flash_flood` | Flash Floods & Sudden Runoff Surges | NDMA Flood Guidelines & CWC Flash Flood Guidance System (FFGS) |
+| `guide-drought` | `drought` | Drought & Prolonged Water Scarcity | NDMA Drought Guidelines (2010) & Manual for Drought Management (GoI, 2016) |
 
 ---
 
@@ -87,9 +91,10 @@ The Emergency Info module gives citizens instant, **100% offline** access to:
 
 ## 6. Verification Checklist
 
+- [ ] Run `npx tsx scripts/test_emergency_info.ts` — all Emergency Info data integrity and cross-reference checks pass.
 - [ ] Run `npm run lint` (`tsc --noEmit`) — zero TypeScript errors.
 - [ ] Run `npm run build` (`vite build`) — production bundle compiles cleanly.
-- [ ] Open **Emergency Info → SOP Guides**: confirm all 10 guides appear, hazard chips filter accurately, search matches recovery and kit tips, and empty search shows a reset button.
-- [ ] Open **Emergency Info → Helplines**: confirm search filters results and unmatched queries show the **Clear search** empty state.
+- [ ] Open **Emergency Info → SOP Guides**: confirm all 12 guides appear (including **Flash Floods** and **Droughts**), hazard chips filter accurately, search matches recovery and kit tips, empty search shows a reset button, and the **Common Myths vs. Verified Facts** card expands/collapses cleanly.
+- [ ] Open **Emergency Info → Helplines**: confirm all 14 helplines appear (including `1906`, `1926`, and `104`), search filters results, and unmatched queries show the **Clear search** empty state.
 - [ ] Open **Emergency Info → 72h Kit**: confirm category chips display accurate `(checked/total)` counts and toggling items persists after page reload.
 - [ ] Verify offline behavior via the Simulated Offline drill in the app header; all 4 tabs must render with zero network dependency.

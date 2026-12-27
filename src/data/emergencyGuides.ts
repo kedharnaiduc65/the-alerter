@@ -337,5 +337,71 @@ export const OFFLINE_EMERGENCY_GUIDES: OfflineEmergencyGuide[] = [
       'Sterile saline eye-wash bottle and sealed drinking water bottles.',
       'Spare cotton towels and protective goggles (avoid relying on surgical masks alone against chemical gases).'
     ]
+  },
+  {
+    id: 'guide-flash-flood',
+    hazard: 'flash_flood',
+    title: 'Flash Floods & Sudden Runoff Surges',
+    subtitle: 'Rapid-onset torrents in nullahs, underpasses, dry riverbeds & hill channels',
+    severityProfile: 'Minimal lead time (minutes to hours); high-velocity debris-laden water that sweeps people and vehicles rapidly.',
+    ndmaGuidelinesRef: 'NDMA Flood Management Guidelines & CWC Flash Flood Guidance System (FFGS)',
+    before: [
+      'Identify whether your home, daily commute, or workplace crosses low-lying underpasses, seasonal streams, or dry riverbeds (nalas/wadis).',
+      'Watch for upstream rainfall alerts even when skies are clear locally—heavy rain kilometers uphill can trigger sudden downstream surges.',
+      'Keep a lightweight grab-and-go pouch (phone, ID copies, whistle, ORS, torch, spare medicine) on an upper floor or ready near the exit.',
+      'Save District Emergency Operations Center (1077) and National Emergency (112) in speed dial and offline notes.',
+      'Do not pitch tents, park vehicles, or allow children to play inside dry riverbeds during the monsoon or pre-monsoon storm season.'
+    ],
+    during: [
+      'Move IMMEDIATELY to higher ground or upper floors at the first sign of rising muddy water, roaring sound, or floating timber—do not wait to gather bulky belongings.',
+      'NEVER walk, wade, or swim through moving runoff; fast water hides open manholes, broken culverts, and sharp submerged debris.',
+      'NEVER drive into flooded road underpasses, causeways, or dipped bridges. If your vehicle stalls in rising water, abandon it immediately and climb to higher ground.',
+      'Avoid steep eroded channel banks and temporary footbridges that can undercut or collapse without warning.',
+      'If trapped on an upper floor or roof, stay away from damp electrical panels, signal rescuers with a whistle or bright cloth, and call 112 / 1078.'
+    ],
+    after: [
+      'Stay away from swollen drains, embankments, and damaged bridges until local authorities inspect and declare them structurally safe.',
+      'Assume all standing runoff is contaminated with sewage, fuel, and pathogens; boil drinking water for at least 3 minutes or use halogen tablets.',
+      'Clean mud and silt carefully using rubber boots and gloves while watching for displaced snakes, broken glass, and downed power lines.',
+      'Photograph watermarks and structural damage before cleanup to assist with official relief or insurance documentation.'
+    ],
+    essentialKitTips: [
+      'High-decibel rescue whistle and bright cloth for rapid rooftop/bank signaling.',
+      'Waterproof mobile pouch and fully charged power bank.',
+      'Sturdy closed rubber-soled footwear and compact LED headlamp.'
+    ]
+  },
+  {
+    id: 'guide-drought',
+    hazard: 'drought',
+    title: 'Drought & Prolonged Water Scarcity',
+    subtitle: 'Deficient rainfall, falling groundwater, crop stress & community water budgeting',
+    severityProfile: 'Slow-onset cumulative hazard affecting drinking water security, agriculture, livestock health, and household livelihoods.',
+    ndmaGuidelinesRef: 'NDMA National Guidelines on Management of Drought (2010) & Manual for Drought Management (GoI, 2016)',
+    before: [
+      'Install and maintain rainwater harvesting pits, roof-runoff recharge wells, and check dams before the monsoon season.',
+      'Check household plumbing, overhead tanks, and farm pipelines regularly to repair hidden leaks that waste stored water.',
+      'Adopt drought-tolerant crop varieties, mulching, and micro-irrigation (drip or sprinkler systems) rather than flood irrigation.',
+      'Store an emergency reserve of safe drinking water in covered, food-grade containers and maintain dry rations alongside household budgeting.',
+      'Follow official IMD rainfall departure updates, CWC reservoir levels, and State/District Drought Management advisories.'
+    ],
+    during: [
+      'Follow local municipal or panchayat water rationing schedules strictly; prioritize water for drinking, cooking, basic hygiene, and vulnerable groups.',
+      'Reuse safe household greywater (from washing vegetables or rinsing clothes without harsh bleach) for gardens, cleaning floors, and flushing.',
+      'Take shorter bucket baths instead of running showers or taps, and use covered containers to reduce evaporation from stored water.',
+      'Protect livestock with shaded resting enclosures, fodder bank reserves, and clean cool drinking troughs replenished twice daily.',
+      'Monitor for heat-related dehydration and waterborne illness when water levels drop; keep WHO-ORS sachets ready and report broken handpumps or tanker shortages to local authorities (1077).'
+    ],
+    after: [
+      'Maintain water conservation habits even after initial rains; depleted aquifers and reservoirs take multiple normal seasons to recharge.',
+      'Flush and disinfect overhead tanks, wells, and borewell pipelines once water supply stabilizes to remove accumulated sediment.',
+      'Participate in community tank desilting, watershed restoration, and native tree plantation drives to strengthen long-term resilience.',
+      'Document crop or livestock losses promptly through official Gram Panchayat / Revenue Office channels for disaster assistance verification.'
+    ],
+    essentialKitTips: [
+      'Clean food-grade lidded water storage drums and halogen/chlorine purification tablets.',
+      'WHO-ORS packets and oral dehydration supplies for heat-compounded scarcity.',
+      'Simple water-saving tap aerators and reusable greywater buckets.'
+    ]
   }
 ];

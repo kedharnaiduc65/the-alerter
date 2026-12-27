@@ -643,6 +643,33 @@ export const EMERGENCY_CONTACTS: EmergencyContact[] = [
     service: 'Train Accident Inquiries, Diversions & Relief Trains',
     description: 'Unified railway inquiry for emergency train diversions, stranded passenger relief, and special evacuation trains.',
   },
+  {
+    id: 'con-12',
+    name: 'LPG Gas Leakage Emergency Helpline',
+    organization: 'Ministry of Petroleum & Natural Gas (OMCs)',
+    phone: '1906',
+    tollFree: true,
+    service: '24x7 Cooking Gas Leak & Cylinder Safety Response',
+    description: 'All-India emergency helpline to report domestic LPG gas leaks, damaged regulators, or cylinder hazards during disasters.',
+  },
+  {
+    id: 'con-13',
+    name: 'Forest Fire & Wildlife Helpline',
+    organization: 'State Forest Departments ("Hello Forest")',
+    phone: '1926',
+    tollFree: true,
+    service: 'Forest Fire Reporting & Wildlife Distress Rescue',
+    description: '24x7 helpline adopted by multiple Indian state forest departments to report wildfires, smoke plumes, and wildlife emergencies.',
+  },
+  {
+    id: 'con-14',
+    name: 'Health & Medical Advisory Helpline',
+    organization: 'National Health Mission (NHM) / State Health Depts',
+    phone: '104',
+    tollFree: true,
+    service: 'Medical Advice, Blood Availability & Health Counseling',
+    description: 'Centralized non-emergency health guidance operated by state health departments. For life-threatening emergencies, always dial 108 or 112.',
+  },
 ];
 
 export const RELIEF_CAMPS: ReliefCamp[] = [

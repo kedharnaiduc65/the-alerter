@@ -25,6 +25,7 @@ import {
   Zap,
   Waves,
   Factory,
+  Droplets,
   RotateCcw,
 } from 'lucide-react';
 import {
@@ -77,6 +78,7 @@ export const EmergencyInfoScreen: React.FC<EmergencyInfoScreenProps> = ({
   const [selectedGuideHazard, setSelectedGuideHazard] = useState<HazardCategory | 'all'>('all');
   const [expandedGuideId, setExpandedGuideId] = useState<string | null>('guide-flood');
   const [selectedKitCategory, setSelectedKitCategory] = useState<SurvivalKitItem['category'] | 'all'>('all');
+  const [showMythVsFact, setShowMythVsFact] = useState<boolean>(false);
 
   const handleToggleItem = (id: string) => {
     const updated = StorageService.toggleKitItem(id);
@@ -135,8 +137,9 @@ export const EmergencyInfoScreen: React.FC<EmergencyInfoScreenProps> = ({
   const getHazardIcon = (hazard: HazardCategory) => {
     switch (hazard) {
       case 'flood':
-      case 'flash_flood':
         return <CloudRain className="w-4 h-4 text-blue-600" />;
+      case 'flash_flood':
+        return <CloudRain className="w-4 h-4 text-rose-600" />;
       case 'cyclone':
         return <Wind className="w-4 h-4 text-teal-600" />;
       case 'earthquake':
@@ -147,6 +150,8 @@ export const EmergencyInfoScreen: React.FC<EmergencyInfoScreenProps> = ({
         return <Layers className="w-4 h-4 text-orange-600" />;
       case 'heatwave':
         return <Sun className="w-4 h-4 text-rose-600" />;
+      case 'drought':
+        return <Droplets className="w-4 h-4 text-amber-700" />;
       case 'wildfire':
         return <Flame className="w-4 h-4 text-red-600" />;
       case 'lightning':
@@ -368,11 +373,13 @@ export const EmergencyInfoScreen: React.FC<EmergencyInfoScreenProps> = ({
             {[
               { id: 'all', label: 'All Hazards' },
               { id: 'flood', label: 'Floods' },
+              { id: 'flash_flood', label: 'Flash Floods' },
               { id: 'cyclone', label: 'Cyclones' },
               { id: 'earthquake', label: 'Earthquakes' },
               { id: 'heavy_rainfall', label: 'Cloudbursts' },
               { id: 'landslide', label: 'Landslides' },
               { id: 'heatwave', label: 'Heatwaves' },
+              { id: 'drought', label: 'Droughts' },
               { id: 'wildfire', label: 'Wildfires' },
               { id: 'lightning', label: 'Lightning' },
               { id: 'tsunami', label: 'Tsunamis' },
@@ -571,6 +578,87 @@ export const EmergencyInfoScreen: React.FC<EmergencyInfoScreenProps> = ({
             })}
             </div>
           )}
+
+          {/* Disaster Awareness: Quick Myth vs. Fact Reference */}
+          <section className="bg-white rounded-3xl border border-amber-200 shadow-xs overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setShowMythVsFact((prev) => !prev)}
+              aria-expanded={showMythVsFact}
+              aria-controls="myth-vs-fact-panel"
+              className="w-full text-left p-4 flex items-center justify-between hover:bg-amber-50/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-500"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-2xl bg-amber-100 border border-amber-200 flex items-center justify-center shrink-0">
+                  <AlertTriangle className="w-4 h-4 text-amber-800" />
+                </div>
+                <div>
+                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">
+                    Disaster Awareness
+                  </div>
+                  <h3 className="text-sm font-extrabold text-slate-900">
+                    Common Myths vs. Verified Facts
+                  </h3>
+                  <p className="text-[11px] text-slate-500">
+                    5 lifesaving misconceptions to avoid during emergencies
+                  </p>
+                </div>
+              </div>
+              <span className="p-1.5 text-slate-400 shrink-0" aria-hidden="true">
+                {showMythVsFact ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </span>
+            </button>
+
+            {showMythVsFact && (
+              <div
+                id="myth-vs-fact-panel"
+                className="p-4 pt-2 border-t border-amber-100 bg-amber-50/30 space-y-2.5 text-xs"
+              >
+                {[
+                  {
+                    hazard: 'Cyclone',
+                    myth: 'When winds suddenly go calm, the cyclone is over.',
+                    fact: 'That is the calm "eye" of the storm. Violent winds will resume from the opposite direction within minutes—wait for the official All Clear.',
+                  },
+                  {
+                    hazard: 'Earthquake',
+                    myth: 'Stand in a doorway or rush outdoors while the ground shakes.',
+                    fact: 'Falling glass and masonry cause most injuries. Drop, Cover under sturdy furniture, and Hold On until shaking stops.',
+                  },
+                  {
+                    hazard: 'Snakebite',
+                    myth: 'Cut the wound, suck out the venom, or tie a tight tourniquet.',
+                    fact: 'These worsen tissue damage. Immobilize the limb below heart level, calm the person, and transport urgently for anti-venom (call 108).',
+                  },
+                  {
+                    hazard: 'Lightning',
+                    myth: 'It is dangerous to touch someone struck by lightning.',
+                    fact: 'Lightning victims carry no residual electrical charge. Call 108/112 and start Hands-Only CPR immediately if unresponsive and not breathing.',
+                  },
+                  {
+                    hazard: 'Floods',
+                    myth: 'Ankle- or knee-deep moving water is safe to cross on foot or bike.',
+                    fact: 'Just 15 cm (6 in) of fast-moving water can sweep an adult off balance, and 60 cm (2 ft) can float most passenger vehicles.',
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.hazard}
+                    className="bg-white rounded-2xl border border-amber-100 p-3 space-y-1.5"
+                  >
+                    <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
+                      {item.hazard}
+                    </span>
+                    <p className="text-rose-800 leading-snug">
+                      <span className="font-extrabold">Myth:</span> {item.myth}
+                    </p>
+                    <p className="text-emerald-900 leading-snug">
+                      <span className="font-extrabold">Fact:</span> {item.fact}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
         </div>
       )}
 
