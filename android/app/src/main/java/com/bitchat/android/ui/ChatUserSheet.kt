@@ -14,10 +14,8 @@ import com.bitchat.android.ui.theme.BASE_FONT_SIZE
 import com.bitchat.android.ui.theme.LocalBitchatPalette
 import androidx.compose.ui.res.stringResource
 import com.bitchat.android.R
-import android.content.ClipData
-import androidx.compose.ui.platform.LocalClipboard
-import androidx.compose.ui.platform.toClipEntry
-import kotlinx.coroutines.launch
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import com.bitchat.android.core.ui.component.sheet.BitchatBottomSheet
 import com.bitchat.android.model.BitchatMessage
 
@@ -36,7 +34,7 @@ fun ChatUserSheet(
     modifier: Modifier = Modifier
 ) {
     val coroutineScope = rememberCoroutineScope()
-    val clipboard = LocalClipboard.current
+    val clipboardManager = LocalClipboardManager.current
     
     val colorScheme = MaterialTheme.colorScheme
     val palette = LocalBitchatPalette.current
@@ -86,9 +84,7 @@ fun ChatUserSheet(
                                 titleColor = standardGrey,
                                 onClick = {
                                     // Copy the message content to clipboard
-                                    coroutineScope.launch {
-                                        clipboard.setClipEntry(ClipData.newPlainText("message", message.content).toClipEntry())
-                                    }
+                                    clipboardManager.setText(AnnotatedString(message.content))
                                     onDismiss()
                                 }
                             )

@@ -13,21 +13,16 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import android.view.WindowManager
-import android.webkit.ConsoleMessage
 import android.webkit.GeolocationPermissions
 import android.webkit.WebChromeClient
-import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
-import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import androidx.webkit.WebViewAssetLoader
 import com.bitchat.android.knowledge.DisasterKnowledgeDatabase
 import com.bitchat.android.permission.AlerterPermissionManager
 import com.bitchat.android.security.SecureVaultManager
@@ -48,15 +43,8 @@ import kotlinx.coroutines.launch
 class AlerterContainerActivity : ComponentActivity() {
 
     companion object {
-        private const val BUNDLED_ASSET_PREFIX = "https://appassets.androidplatform.net/assets/www/"
+        private const val BUNDLED_ASSET_PREFIX = "file:///android_asset/www/"
         private val ALLOWED_EXTERNAL_SCHEMES = setOf("https", "tel")
-    }
-
-    private val assetLoader by lazy {
-        WebViewAssetLoader.Builder()
-            .setDomain("appassets.androidplatform.net")
-            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
-            .build()
     }
 
     private lateinit var webView: WebView
@@ -333,34 +321,12 @@ class AlerterContainerActivity : ComponentActivity() {
 
         webView.addJavascriptInterface(jsBridge, "AlerterNative")
         webView.webViewClient = object : WebViewClient() {
-            override fun shouldInterceptRequest(
-                view: WebView?,
-                request: WebResourceRequest?
-            ): WebResourceResponse? {
-                val url = request?.url ?: return null
-                return assetLoader.shouldInterceptRequest(url)
-            }
-
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
                 if (isTrustedLocalUrl(url)) {
                     webPageReady = true
                     jsBridge.notifyPermissionStatusChanged()
                     flushPendingNotificationAlert()
-                }
-            }
-
-            override fun onReceivedError(
-                view: WebView?,
-                request: WebResourceRequest?,
-                error: WebResourceError?
-            ) {
-                super.onReceivedError(view, request, error)
-                if (request?.isForMainFrame == true || isTrustedLocalUrl(request?.url?.toString())) {
-                    Log.e(
-                        "AlerterWebView",
-                        "Resource load error [${error?.errorCode}]: ${error?.description} for URL: ${request?.url}"
-                    )
                 }
             }
 
@@ -391,26 +357,12 @@ class AlerterContainerActivity : ComponentActivity() {
         }
 
         webView.webChromeClient = object : WebChromeClient() {
-            override fun onConsoleMessage(consoleMessage: ConsoleMessage?): Boolean {
-                if (consoleMessage != null) {
-                    val logMsg = "[JS Console] ${consoleMessage.message()} -- ${consoleMessage.sourceId()}:${consoleMessage.lineNumber()}"
-                    when (consoleMessage.messageLevel()) {
-                        ConsoleMessage.MessageLevel.ERROR -> Log.e("AlerterWebView", logMsg)
-                        ConsoleMessage.MessageLevel.WARNING -> Log.w("AlerterWebView", logMsg)
-                        else -> Log.d("AlerterWebView", logMsg)
-                    }
-                }
-                return true
-            }
-
             override fun onGeolocationPermissionsShowPrompt(
                 origin: String?,
                 callback: GeolocationPermissions.Callback?
             ) {
                 if (origin == null || callback == null) return
-                if (!origin.startsWith("https://appassets.androidplatform.net") &&
-                    !origin.startsWith("file://") && origin != "null"
-                ) {
+                if (!origin.startsWith("file://") && origin != "null") {
                     callback.invoke(origin, false, false)
                     return
                 }

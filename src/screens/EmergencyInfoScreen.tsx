@@ -22,10 +22,6 @@ import {
   Info,
   Check,
   Volume2,
-  Zap,
-  Waves,
-  Factory,
-  RotateCcw,
 } from 'lucide-react';
 import {
   Language,
@@ -76,7 +72,6 @@ export const EmergencyInfoScreen: React.FC<EmergencyInfoScreenProps> = ({
   const [guideSearch, setGuideSearch] = useState('');
   const [selectedGuideHazard, setSelectedGuideHazard] = useState<HazardCategory | 'all'>('all');
   const [expandedGuideId, setExpandedGuideId] = useState<string | null>('guide-flood');
-  const [selectedKitCategory, setSelectedKitCategory] = useState<SurvivalKitItem['category'] | 'all'>('all');
 
   const handleToggleItem = (id: string) => {
     const updated = StorageService.toggleKitItem(id);
@@ -106,31 +101,12 @@ export const EmergencyInfoScreen: React.FC<EmergencyInfoScreenProps> = ({
       const matchTitle = g.title.toLowerCase().includes(q);
       const matchSubtitle = g.subtitle.toLowerCase().includes(q);
       const matchHazard = g.hazard.toLowerCase().includes(q);
-      const matchRef = g.ndmaGuidelinesRef.toLowerCase().includes(q);
       const matchBefore = g.before.some((b) => b.toLowerCase().includes(q));
       const matchDuring = g.during.some((d) => d.toLowerCase().includes(q));
-      const matchAfter = g.after.some((a) => a.toLowerCase().includes(q));
-      const matchKitTips = g.essentialKitTips.some((k) => k.toLowerCase().includes(q));
-      return (
-        matchTitle ||
-        matchSubtitle ||
-        matchHazard ||
-        matchRef ||
-        matchBefore ||
-        matchDuring ||
-        matchAfter ||
-        matchKitTips
-      );
+      return matchTitle || matchSubtitle || matchHazard || matchBefore || matchDuring;
     }
     return true;
   });
-
-  // Filter Survival Kit Items by Category
-  const filteredKitItems = kitItems.filter((item) =>
-    selectedKitCategory === 'all' ? true : item.category === selectedKitCategory
-  );
-
-  const hasActiveGuideFilters = selectedGuideHazard !== 'all' || guideSearch.trim().length > 0;
 
   const getHazardIcon = (hazard: HazardCategory) => {
     switch (hazard) {
@@ -149,12 +125,6 @@ export const EmergencyInfoScreen: React.FC<EmergencyInfoScreenProps> = ({
         return <Sun className="w-4 h-4 text-rose-600" />;
       case 'wildfire':
         return <Flame className="w-4 h-4 text-red-600" />;
-      case 'lightning':
-        return <Zap className="w-4 h-4 text-yellow-600" />;
-      case 'tsunami':
-        return <Waves className="w-4 h-4 text-cyan-700" />;
-      case 'industrial':
-        return <Factory className="w-4 h-4 text-purple-700" />;
       default:
         return <Shield className="w-4 h-4 text-blue-600" />;
     }
@@ -272,30 +242,13 @@ export const EmergencyInfoScreen: React.FC<EmergencyInfoScreenProps> = ({
               type="text"
               value={contactSearch}
               onChange={(e) => setContactSearch(e.target.value)}
-              aria-label="Search emergency helplines"
               placeholder="Search by agency, number, or emergency service (e.g., NDRF, 1078, Police, Coast Guard)..."
               className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-slate-300 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
             />
           </div>
 
           {/* Grid of Verified Helplines */}
-          {filteredContacts.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 text-center space-y-2">
-              <p className="text-sm font-bold text-slate-800">No matching helplines found</p>
-              <p className="text-xs text-slate-500">
-                No emergency contact matched &ldquo;{contactSearch}&rdquo;. Try searching by number (112, 1078, 108) or agency.
-              </p>
-              <button
-                type="button"
-                onClick={() => setContactSearch('')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-bold rounded-xl border border-blue-200 transition-colors"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Clear search</span>
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {filteredContacts.map((contact) => (
               <div
                 key={contact.id}
@@ -332,13 +285,12 @@ export const EmergencyInfoScreen: React.FC<EmergencyInfoScreenProps> = ({
                 </div>
               </div>
             ))}
-            </div>
-          )}
+          </div>
         </div>
       )}
 
       {/* ========================================================= */}
-      {/* TAB 2: OFFLINE DISASTER SAFETY GUIDES (10 MAJOR HAZARDS) */}
+      {/* TAB 2: OFFLINE DISASTER SAFETY GUIDES (7 MAJOR HAZARDS)  */}
       {/* ========================================================= */}
       {activeTab === 'guides' && (
         <div className="space-y-3">
@@ -346,7 +298,7 @@ export const EmergencyInfoScreen: React.FC<EmergencyInfoScreenProps> = ({
           <div className="p-3 bg-blue-50 border border-blue-200 rounded-2xl text-xs text-blue-950 flex items-start gap-2">
             <Info className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
             <span>
-              All {OFFLINE_EMERGENCY_GUIDES.length} disaster action guides are saved locally in app storage and available with zero network connectivity. Follow standard NDMA procedures.
+              All 7 disaster action guides are saved locally in app storage and available with zero network connectivity. Follow standard NDMA procedures.
             </span>
           </div>
 
@@ -357,8 +309,7 @@ export const EmergencyInfoScreen: React.FC<EmergencyInfoScreenProps> = ({
               type="text"
               value={guideSearch}
               onChange={(e) => setGuideSearch(e.target.value)}
-              aria-label="Search offline disaster safety guides"
-              placeholder="Search SOPs, recovery & kit tips (e.g., 'earthquake cover', 'lightning', 'ORS', 'gas leak')..."
+              placeholder="Search survival SOPs (e.g., 'earthquake cover', 'boil water', 'heatwave ORS')..."
               className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-slate-300 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
             />
           </div>
@@ -374,13 +325,9 @@ export const EmergencyInfoScreen: React.FC<EmergencyInfoScreenProps> = ({
               { id: 'landslide', label: 'Landslides' },
               { id: 'heatwave', label: 'Heatwaves' },
               { id: 'wildfire', label: 'Wildfires' },
-              { id: 'lightning', label: 'Lightning' },
-              { id: 'tsunami', label: 'Tsunamis' },
-              { id: 'industrial', label: 'Industrial' },
             ].map((tab) => (
               <button
                 key={tab.id}
-                type="button"
                 onClick={() => setSelectedGuideHazard(tab.id as HazardCategory | 'all')}
                 className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap min-h-[34px] transition-colors ${
                   selectedGuideHazard === tab.id
@@ -393,97 +340,55 @@ export const EmergencyInfoScreen: React.FC<EmergencyInfoScreenProps> = ({
             ))}
           </div>
 
-          {/* Result Count & Filter Reset */}
-          <div className="flex items-center justify-between text-[11px] text-slate-500 px-1">
-            <span>
-              Showing <strong className="text-slate-800">{filteredGuides.length}</strong> of {OFFLINE_EMERGENCY_GUIDES.length} offline guides
-            </span>
-            {hasActiveGuideFilters && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedGuideHazard('all');
-                  setGuideSearch('');
-                }}
-                className="inline-flex items-center gap-1 text-blue-700 hover:text-blue-900 font-bold"
-              >
-                <RotateCcw className="w-3 h-3" />
-                <span>Reset filters</span>
-              </button>
-            )}
-          </div>
-
           {/* Guides List Accordion */}
-          {filteredGuides.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 text-center space-y-2">
-              <p className="text-sm font-bold text-slate-800">No matching safety guides found</p>
-              <p className="text-xs text-slate-500">
-                Try a different keyword (such as &ldquo;boil water&rdquo;, &ldquo;crouch&rdquo;, &ldquo;high ground&rdquo;, or &ldquo;upwind&rdquo;) or reset the hazard filter.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedGuideHazard('all');
-                  setGuideSearch('');
-                }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-bold rounded-xl border border-blue-200 transition-colors"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Show all {OFFLINE_EMERGENCY_GUIDES.length} guides</span>
-              </button>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {filteredGuides.map((guide) => {
-                const isExpanded = expandedGuideId === guide.id;
-                const panelId = `${guide.id}-panel`;
+          <div className="space-y-3">
+            {filteredGuides.map((guide) => {
+              const isExpanded = expandedGuideId === guide.id;
 
-                return (
-                  <article
-                    key={guide.id}
-                    className="bg-white rounded-3xl border border-sky-100 shadow-xs overflow-hidden transition-all"
+              return (
+                <article
+                  key={guide.id}
+                  className="bg-white rounded-3xl border border-sky-100 shadow-xs overflow-hidden transition-all"
+                >
+                  {/* Header Bar */}
+                  <div
+                    onClick={() => setExpandedGuideId(isExpanded ? null : guide.id)}
+                    className="p-4 sm:p-5 flex items-start justify-between cursor-pointer hover:bg-slate-50/60 transition-colors"
                   >
-                    {/* Accessible Header Bar */}
+                    <div className="flex items-start gap-3">
+                      <div className="w-10 h-10 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center shrink-0">
+                        {getHazardIcon(guide.hazard)}
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
+                            NDMA Standard SOP
+                          </span>
+                          <span className="text-xs text-slate-400 capitalize">
+                            {String(guide?.hazard || 'hazard').replace(/_/g, ' ')}
+                          </span>
+                        </div>
+                        <h3 className="text-base font-extrabold text-slate-900 tracking-tight mt-0.5">
+                          {guide.title}
+                        </h3>
+                        <p className="text-xs text-slate-500 mt-0.5">
+                          {guide.subtitle}
+                        </p>
+                      </div>
+                    </div>
+
                     <button
                       type="button"
-                      onClick={() => setExpandedGuideId(isExpanded ? null : guide.id)}
-                      aria-expanded={isExpanded}
-                      aria-controls={panelId}
-                      className="w-full text-left p-4 sm:p-5 flex items-start justify-between cursor-pointer hover:bg-slate-50/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+                      className="p-2 text-slate-400 hover:text-slate-700 min-h-[36px] min-w-[36px] flex items-center justify-center"
+                      aria-label="Expand Guide"
                     >
-                      <div className="flex items-start gap-3">
-                        <div className="w-10 h-10 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center shrink-0">
-                          {getHazardIcon(guide.hazard)}
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
-                              NDMA Standard SOP
-                            </span>
-                            <span className="text-xs text-slate-400 capitalize">
-                              {String(guide?.hazard || 'hazard').replace(/_/g, ' ')}
-                            </span>
-                          </div>
-                          <h3 className="text-base font-extrabold text-slate-900 tracking-tight mt-0.5">
-                            {guide.title}
-                          </h3>
-                          <p className="text-xs text-slate-500 mt-0.5">
-                            {guide.subtitle}
-                          </p>
-                        </div>
-                      </div>
-
-                      <span
-                        className="p-2 text-slate-400 min-h-[36px] min-w-[36px] flex items-center justify-center shrink-0"
-                        aria-hidden="true"
-                      >
-                        {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                      </span>
+                      {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                     </button>
+                  </div>
 
-                    {/* Expanded Guide Content */}
-                    {isExpanded && (
-                      <div id={panelId} className="p-4 sm:p-5 bg-sky-50/40 border-t border-slate-100 space-y-4 text-xs">
+                  {/* Expanded Guide Content */}
+                  {isExpanded && (
+                    <div className="p-4 sm:p-5 bg-sky-50/40 border-t border-slate-100 space-y-4 text-xs">
                       {/* Severity Profile & NDMA ref */}
                       <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80">
                         <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">
@@ -569,8 +474,7 @@ export const EmergencyInfoScreen: React.FC<EmergencyInfoScreenProps> = ({
                 </article>
               );
             })}
-            </div>
-          )}
+          </div>
         </div>
       )}
 
@@ -598,43 +502,9 @@ export const EmergencyInfoScreen: React.FC<EmergencyInfoScreenProps> = ({
             </p>
           </div>
 
-          {/* Category Filter Chips */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-            {([
-              { id: 'all', label: 'All Items' },
-              { id: 'water', label: 'Water' },
-              { id: 'food', label: 'Food' },
-              { id: 'first-aid', label: 'First-Aid' },
-              { id: 'tools', label: 'Tools' },
-              { id: 'documents', label: 'Documents' },
-            ] as const).map((cat) => {
-              const catItems =
-                cat.id === 'all' ? kitItems : kitItems.filter((item) => item.category === cat.id);
-              const catChecked = catItems.filter((item) => item.checked).length;
-
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setSelectedKitCategory(cat.id)}
-                  className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap min-h-[34px] transition-colors flex items-center gap-1 ${
-                    selectedKitCategory === cat.id
-                      ? 'bg-emerald-700 text-white shadow-2xs'
-                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
-                  }`}
-                >
-                  <span>{cat.label}</span>
-                  <span className="text-[10px] font-mono opacity-80">
-                    ({catChecked}/{catItems.length})
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
           {/* Checklist Items */}
           <div className="space-y-2">
-            {filteredKitItems.map((item) => (
+            {kitItems.map((item) => (
               <div
                 key={item.id}
                 onClick={() => handleToggleItem(item.id)}

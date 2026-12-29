@@ -12,7 +12,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import android.content.ClipData
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -26,15 +25,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.launch
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bitchat.android.R
@@ -446,8 +444,7 @@ fun ActiveHotspotScreen(state: HotspotViewModel.HotspotState.Active) {
 
 @Composable
 fun WifiTabContent(ssid: String, password: String) {
-    val coroutineScope = rememberCoroutineScope()
-    val clipboard = LocalClipboard.current
+    val clipboardManager = LocalClipboardManager.current
     val context = LocalContext.current
 
     Column(
@@ -504,9 +501,7 @@ fun WifiTabContent(ssid: String, password: String) {
             label = "Network Name (SSID)",
             value = ssid,
             onCopy = {
-                coroutineScope.launch {
-                    clipboard.setClipEntry(ClipData.newPlainText("ssid", ssid).toClipEntry())
-                }
+                clipboardManager.setText(AnnotatedString(ssid))
             }
         )
 
@@ -515,9 +510,7 @@ fun WifiTabContent(ssid: String, password: String) {
             label = "Password",
             value = password,
             onCopy = {
-                coroutineScope.launch {
-                    clipboard.setClipEntry(ClipData.newPlainText("password", password).toClipEntry())
-                }
+                clipboardManager.setText(AnnotatedString(password))
             }
         )
     }
@@ -526,8 +519,7 @@ fun WifiTabContent(ssid: String, password: String) {
 @Composable
 fun WebsiteTabContent(ipAddress: String, port: Int) {
     val url = "http://$ipAddress:$port"
-    val coroutineScope = rememberCoroutineScope()
-    val clipboard = LocalClipboard.current
+    val clipboardManager = LocalClipboardManager.current
 
     Column(
         modifier = Modifier
@@ -583,9 +575,7 @@ fun WebsiteTabContent(ipAddress: String, port: Int) {
             label = "Website URL",
             value = url,
             onCopy = {
-                coroutineScope.launch {
-                    clipboard.setClipEntry(ClipData.newPlainText("url", url).toClipEntry())
-                }
+                clipboardManager.setText(AnnotatedString(url))
             }
         )
 

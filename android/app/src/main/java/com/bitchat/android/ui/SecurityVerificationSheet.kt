@@ -32,15 +32,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import android.content.ClipData
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalClipboard
-import androidx.compose.ui.platform.toClipEntry
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.res.stringResource
-import kotlinx.coroutines.launch
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -374,8 +371,7 @@ private fun FingerprintBlock(
     boxColor: Color,
     accent: Color
 ) {
-    val coroutineScope = rememberCoroutineScope()
-    val clipboard = LocalClipboard.current
+    val clipboardManager = LocalClipboardManager.current
     var showMenu by remember(fingerprint) { mutableStateOf(false) }
     val interactionSource = remember { MutableInteractionSource() }
 
@@ -419,9 +415,7 @@ private fun FingerprintBlock(
                     DropdownMenuItem(
                         text = { Text(text = stringResource(R.string.fingerprint_copy)) },
                         onClick = {
-                            coroutineScope.launch {
-                                clipboard.setClipEntry(ClipData.newPlainText("fingerprint", fingerprint).toClipEntry())
-                            }
+                            clipboardManager.setText(AnnotatedString(fingerprint))
                             showMenu = false
                         }
                     )
