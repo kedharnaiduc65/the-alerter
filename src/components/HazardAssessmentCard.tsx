@@ -7,6 +7,8 @@ import {
   Droplets,
   Thermometer,
   Activity,
+  Zap,
+  Mountain,
   ChevronDown,
   ChevronUp,
   ExternalLink,
@@ -35,6 +37,8 @@ const EVALUATED_HAZARDS: { id: HazardCategory; label: string; icon: any }[] = [
   { id: 'flood', label: 'Inundation / Flood', icon: Droplets },
   { id: 'heatwave', label: 'Heatwave', icon: Thermometer },
   { id: 'heavy_rainfall', label: 'Heavy Rainfall', icon: Droplets },
+  { id: 'lightning', label: 'Thunderstorm / Lightning', icon: Zap },
+  { id: 'landslide', label: 'Landslide', icon: Mountain },
   { id: 'earthquake', label: 'Seismic / Earthquake', icon: Activity },
 ];
 
